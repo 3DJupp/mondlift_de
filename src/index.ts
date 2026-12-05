@@ -23,6 +23,8 @@
  * Worker-Anfragen verbrauchen. Ihre Header stehen in public/_headers.
  */
 
+import { sightingsDe, sightingsEn, sightingsAdmin } from "./sightings";
+export { Sightings } from "./sightings";
 import { withSecurityHeaders } from "./headers";
 import { injectSiteConfig, isHtml } from "./site-config";
 import { handleContact, contactJson, contactRedirect } from "./contact";
@@ -72,6 +74,15 @@ export default {
         }),
         url,
       );
+    }
+
+    if ([sightingsDe, sightingsEn, sightingsAdmin].includes(url.pathname)) {
+      const archive = env.SIGHTINGS.get(env.SIGHTINGS.idFromName("archive"));
+      const response = await archive.fetch(request);
+      const secured = withSecurityHeaders(response, url);
+      secured.headers.set("Cache-Control", "private, no-store");
+      if (url.pathname === sightingsAdmin) secured.headers.set("X-Robots-Tag", "noindex");
+      return secured;
     }
 
     // --- Kontaktformular -------------------------------------------------
