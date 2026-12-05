@@ -253,7 +253,7 @@ Object — für diese Seite wäre das überdimensioniert.
 
 Unter `/gastspiele` und `/en/sightings` können Besucher ein Gastspiel mit Volksfest, Ort, Zeitraum und optionalem Quellenlink einreichen. Beide Sprachfassungen zeigen dieselben freigegebenen Meldungen. Die Prüfung erfolgt unter `/admin/gastspiele` mit dem Benutzernamen `admin`. Freigeben veröffentlicht sofort, Ablehnen löscht eine offene Meldung, und veröffentlichte Einträge lassen sich wieder entfernen.
 
-Vor Inbetriebnahme ein langes, zufälliges ASCII-Passwort im Passwortmanager erzeugen und mit `npx wrangler secret put SIGHTINGS_ADMIN_PASSWORD` hinterlegen. Lokal gehört es in `.dev.vars`. Die Verwaltung verwendet HTTP Basic über HTTPS (lokaler Test auch auf localhost). Zum Wechsel das Secret neu setzen. Zum Einsenden müssen zusätzlich die vorhandenen Turnstile-Schlüssel eingerichtet sein. Das SQLite-basierte Durable Object wird über die Migration in `wrangler.jsonc` bereitgestellt.
+Die Worker-Secrets `SIGHTINGS_ADMIN_USER` und `SIGHTINGS_ADMIN_PASSWORD` enthalten die Zugangsdaten. Zum Anlegen oder Wechseln jeweils `npx wrangler secret put <NAME>` verwenden, lokal beide in `.dev.vars` setzen. Die Anmeldung prüft beide Werte und ein Turnstile-Token mit der Aktion `admin_login`. Eine Sitzung gilt eine Stunde und endet beim Abmelden. Eine Änderung der Zugangsdaten macht laufende Sitzungen ungültig. Die Administration ist nur über den direkten Pfad erreichbar. Das SQLite-basierte Durable Object wird über die Migration in `wrangler.jsonc` bereitgestellt.
 
 ## Die Inhaltsseiten
 
