@@ -12,6 +12,7 @@
 
 declare global {
   interface Env {
+    SIGHTINGS_ADMIN_PASSWORD?: string;
     /** Turnstile Secret Key. Fehlt er, kann kein Token geprüft werden. */
     TURNSTILE_SECRET_KEY?: string;
     /** Verifizierte Zieladresse für das Kontaktformular. */

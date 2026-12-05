@@ -34,6 +34,7 @@ export async function verifyTurnstile(
   secret: string,
   expectedHostname: string,
   remoteIp: string | null,
+  expectedAction = CONTACT_ACTION,
 ): Promise<boolean> {
   if (token.length === 0 || token.length > MAX_TOKEN_LENGTH) return false;
 
@@ -57,7 +58,7 @@ export async function verifyTurnstile(
 
   return (
     result.success === true &&
-    result.action === CONTACT_ACTION &&
+    result.action === expectedAction &&
     result.hostname === expectedHostname
   );
 }

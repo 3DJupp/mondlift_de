@@ -249,6 +249,12 @@ Das Rate-Limiting-Binding kennt nur Zeitfenster von 10 oder 60 Sekunden.
 Längere Fenster, etwa „fünf pro Stunde", bräuchten KV oder ein Durable
 Object — für diese Seite wäre das überdimensioniert.
 
+### Gastspielarchiv
+
+Unter `/gastspiele` und `/en/sightings` können Besucher ein Gastspiel mit Volksfest, Ort, Zeitraum und optionalem Quellenlink einreichen. Beide Sprachfassungen zeigen dieselben freigegebenen Meldungen. Die Prüfung erfolgt unter `/admin/gastspiele` mit dem Benutzernamen `admin`. Freigeben veröffentlicht sofort, Ablehnen löscht eine offene Meldung, und veröffentlichte Einträge lassen sich wieder entfernen.
+
+Vor Inbetriebnahme ein langes, zufälliges ASCII-Passwort im Passwortmanager erzeugen und mit `npx wrangler secret put SIGHTINGS_ADMIN_PASSWORD` hinterlegen. Lokal gehört es in `.dev.vars`. Die Verwaltung verwendet HTTP Basic über HTTPS (lokaler Test auch auf localhost). Zum Wechsel das Secret neu setzen. Zum Einsenden müssen zusätzlich die vorhandenen Turnstile-Schlüssel eingerichtet sein. Das SQLite-basierte Durable Object wird über die Migration in `wrangler.jsonc` bereitgestellt.
+
 ## Die Inhaltsseiten
 
 Bis vor kurzem hatte die Seite vier Seiten, davon zwei rechtliche, und auf

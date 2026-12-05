@@ -64,6 +64,9 @@
   // Zieladressen des Accounts senden - siehe README.
   "send_email": [{ "name": "CONTACT_MAILER" }],
 
+  "durable_objects": { "bindings": [{ "name": "SIGHTINGS", "class_name": "Sightings" }] },
+  "migrations": [{ "tag": "v1-sightings", "new_sqlite_classes": ["Sightings"] }],
+
   "observability": {
     "enabled": true,
     "traces": {
@@ -75,6 +78,7 @@
   // Pull Request). Previews erben nichts von oben, deshalb steht hier alles
   // noch einmal - bewusst mit preview-sicheren Werten statt der echten.
   "previews": {
+    "durable_objects": { "bindings": [{ "name": "SIGHTINGS", "class_name": "Sightings" }] },
     // Offizieller Turnstile-Testschlüssel von Cloudflare. Öffentlich und für
     // genau diesen Zweck gedacht: das Widget wird gerendert, sodass sich die
     // Seite im Preview ansehen lässt.
