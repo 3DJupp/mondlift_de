@@ -695,20 +695,39 @@ address {
 
 /* ------------------------------------------------- Startseite, Inhalt */
 
-/* Der Hinweis am Fuss des Heros, der nach unten zeigt. */
-.hero__more {
-  margin: 0;
+/* Öffentliche Einstiege am unteren Rand der Animation. */
+.hero__actions {
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
   text-align: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.76rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
-
-.hero__more a {
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 182, 77, 0.3);
-  padding-bottom: 2px;
+.hero__actions p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-shadow: 0 1px 5px var(--bg);
+}
+a.contribute, a.contribute:hover { color: #10131c; text-decoration: none; }
+.hero__actions a { margin: 0; }
+.hero__explore { padding: .6rem .25rem; color: var(--ink); }
+.sighting-form {
+  margin-block: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  border-radius: .5rem;
+  background: var(--bg-panel);
+  scroll-margin-top: 1rem;
+}
+.sighting-form h2 { margin-top: 0; }
+@media (max-width: 34rem) {
+  .hero__actions { flex-direction: column; gap: .35rem; }
+  .hero__actions p { flex-basis: auto; }
 }
 
 /* Die Textflaeche unter dem Hero. Sie schiebt sich beim Scrollen ueber die

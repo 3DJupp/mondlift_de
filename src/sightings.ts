@@ -7,12 +7,37 @@ export const sightingsAdmin = "/admin/gastspiele";
 
 type Entry = { id: number; fair: string; town: string; period: string; source: string };
 
-function page(title: string, body: string, en = false, status = 200) {
+const archiveNav = {
+  de: `<nav class="nav" aria-label="Seiten">
+      <a class="nav__home" href="/">Mondlift</a>
+      <div class="nav__links">
+        <a href="/mondlift">Das Gerät</a>
+        <a href="/gastspiele" aria-current="page">Gastspiele</a>
+        <a href="/enterprise">Der Typ</a>
+        <a href="/glossar">Glossar</a>
+        <a href="/fragen">Fragen</a>
+      </div>
+      <span class="lang"><a class="lang__option" href="/en/sightings" hreflang="en">EN</a></span>
+    </nav>`,
+  en: `<nav class="nav" aria-label="Pages">
+      <a class="nav__home" href="/en">Mondlift</a>
+      <div class="nav__links">
+        <a href="/en/mondlift">The ride</a>
+        <a href="/en/sightings" aria-current="page">Sightings</a>
+        <a href="/en/enterprise">The type</a>
+        <a href="/en/glossary">Glossary</a>
+        <a href="/en/faq">FAQ</a>
+      </div>
+      <span class="lang"><a class="lang__option" href="/gastspiele" hreflang="de">DE</a></span>
+    </nav>`,
+};
+
+function page(title: string, body: string, en = false, status = 200, archive = false) {
   const lang = en ? "en" : "de";
   return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title} · Mondlift</title><link rel="stylesheet" href="/assets/css/style.css">
-    </head><body><main class="wrap"><p><a href="${en ? "/en/mondlift" : "/mondlift"}">← Mondlift</a></p>
+    </head><body class="page">${archive ? archiveNav[lang] : ""}<main class="wrap">${archive ? "" : `<p><a href="${en ? "/en/mondlift" : "/mondlift"}">← Mondlift</a></p>`}
     <h1>${title}</h1>${body}</main></body></html>`, {
     status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
   });
@@ -35,7 +60,7 @@ function form(en: boolean, key: string, id: string) {
     ["period", en ? "When was it? An approximate year is fine." : "Wann war das? Das ungefähre Jahr reicht.", 80],
     ["source", en ? "Link to a programme or photo (optional)" : "Link zum Programm oder Foto (optional)", 500],
   ] as const;
-  return `<h2 id="melden">${en ? "Report a sighting" : "Gastspiel melden"}</h2>
+  return `<section class="sighting-form" id="melden" aria-labelledby="report-title"><h2 id="report-title">${en ? "Report a sighting" : "Gastspiel melden"}</h2>
     <p>${en ? "After review, the details and source link can appear here. Please leave out personal details." :
     "Nach Prüfung können die Angaben und der Quellenlink hier erscheinen. Bitte lass persönliche Daten weg."}</p>
     <form class="form" method="post" action="${path}">
@@ -46,7 +71,7 @@ function form(en: boolean, key: string, id: string) {
     <div class="cf-turnstile" data-sitekey="${esc(key)}" data-action="sighting"></div>
     <noscript>${en ? "JavaScript is required for spam protection." : "Für den Spamschutz wird JavaScript benötigt."}</noscript>
     <button class="btn">${en ? "Submit for review" : "Zur Prüfung einreichen"}</button></form>
-    <p><a href="${en ? "/en/privacy" : "/datenschutz"}">${en ? "Privacy" : "Datenschutz"}</a></p>`;
+    <p><a href="${en ? "/en/privacy" : "/datenschutz"}">${en ? "Privacy" : "Datenschutz"}</a></p></section>`;
 }
 
 const COOKIE = "__Secure-mondlift-admin";
@@ -179,9 +204,11 @@ export class Sightings {
     const thanks = url.searchParams.has("received") ? `<p role="status">${en ? "Thank you. Your sighting is awaiting review." : "Danke! Dein Gastspiel wartet auf Prüfung."}</p>` : "";
     const enabled = this.env.TURNSTILE_SITE_KEY && this.env.TURNSTILE_SECRET_KEY && this.env.SIGHTINGS_ADMIN_USER && this.env.SIGHTINGS_ADMIN_PASSWORD;
     const submit = enabled ? form(en, this.env.TURNSTILE_SITE_KEY, crypto.randomUUID()) :
-      `<p>${en ? "Submissions are currently closed." : "Das Meldeformular ist zurzeit geschlossen."}</p>`;
+      `<p id="melden">${en ? "Submissions are currently closed." : "Das Meldeformular ist zurzeit geschlossen."}</p>`;
     return page(en ? "Mondlift sightings" : "Gastspiele des Mondlifts",
-      `<a hreflang="${en ? "de" : "en"}" href="${en ? sightingsDe : sightingsEn}">${en ? "Deutsch" : "English"}</a>${thanks}${list}${submit}`, en);
+      `<p class="lead">${en ? "Where have you seen the Mondlift? Add the fair, town and year to the archive." : "Wo hast du den Mondlift gesehen? Ergänze das Archiv mit Volksfest, Ort und Jahr."}</p>
+      ${thanks}${enabled ? `<a class="btn contribute" href="#melden">${en ? "Report a sighting" : "Gastspiel melden"} →</a>` : ""}
+      <h2>${en ? "Published sightings" : "Veröffentlichte Gastspiele"}</h2>${list}${submit}`, en, 200, true);
   }
 
   private async login(fields: URLSearchParams, req: Request, url: URL) {
