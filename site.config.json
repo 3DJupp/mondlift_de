@@ -60,13 +60,13 @@
         "path": "/",
         "title": "Mondlift",
         "summary": "Startseite mit der Animation des Fahrgeschäfts und dem Einstieg in die Sammlung.",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en",
         "title": "Mondlift",
         "summary": "Home page with the animation of the ride and the way into the collection.",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -77,13 +77,30 @@
         "path": "/mondlift",
         "title": "Der Mondlift",
         "summary": "Steckbrief, Besitzergeschichte und Besonderheiten des Geräts: Huss Enterprise, 20 Gondeln, rund 22 Meter hoch.",
-        "lastmod": "2026-12-05"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/mondlift",
         "title": "The Mondlift",
         "summary": "Fact sheet, ownership history and particulars of the ride: Huss Enterprise, 20 gondolas, about 22 metres high.",
-        "lastmod": "2026-12-05"
+        "lastmod": "2026-12-09"
+      }
+    },
+    {
+      "id": "sightings",
+      "changefreq": "weekly",
+      "priority": "0.7",
+      "de": {
+        "path": "/gastspiele",
+        "title": "Gastspiele",
+        "summary": "Gemeldete Gastspiele des Mondlifts entdecken und eigene Sichtungen einreichen.",
+        "lastmod": "2026-12-09"
+      },
+      "en": {
+        "path": "/en/sightings",
+        "title": "Sightings",
+        "summary": "Explore reported Mondlift appearances and contribute a sighting.",
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -94,13 +111,13 @@
         "path": "/enterprise",
         "title": "Enterprise — der Fahrgeschäfttyp",
         "summary": "Herkunft bei Schwarzkopf und Huss, Funktionsweise, Varianten, Stückzahlen und wo die Quellen auseinandergehen.",
-        "lastmod": "2026-10-18"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/enterprise",
         "title": "Enterprise — the ride type",
         "summary": "Origins at Schwarzkopf and Huss, how it works, variants, production numbers and where the sources disagree.",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -111,13 +128,13 @@
         "path": "/glossar",
         "title": "Glossar",
         "summary": "Begriffe rund um Fahrgeschäft und Volksfest, von Radkranz über resultierende Kraft bis Beschickung.",
-        "lastmod": "2026-10-18"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/glossary",
         "title": "Glossary",
         "summary": "Terms around fairground rides and funfairs, from wheel rim and resultant force to pitch allocation.",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -128,13 +145,13 @@
         "path": "/fragen",
         "title": "Fragen und Quellen",
         "summary": "Häufige Fragen zum Mondlift und zum Typ Enterprise, dazu die Quellenlage und die strittigen Angaben.",
-        "lastmod": "2026-10-18"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/faq",
         "title": "Questions and sources",
         "summary": "Frequently asked questions about the Mondlift and the Enterprise type, plus the state of the sources and the disputed figures.",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -145,13 +162,13 @@
         "path": "/sitemap",
         "title": "Übersicht",
         "summary": "Alle Seiten dieser Seite auf einen Blick, mit je einem Satz dazu und dem Stand der letzten Änderung.",
-        "lastmod": "2026-10-13"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/sitemap",
         "title": "Overview",
         "summary": "Every page of this site at a glance, each with one sentence and the date of its last change.",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -162,13 +179,13 @@
         "path": "/kontakt",
         "title": "Kontakt",
         "summary": "Nachricht an den Betreiber der Seite, etwa für Korrekturen oder Fotos.",
-        "lastmod": "2026-12-05"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/contact",
         "title": "Contact",
         "summary": "Send a message to the person behind this site, for corrections or photos for example.",
-        "lastmod": "2026-12-05"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -179,13 +196,13 @@
         "path": "/impressum",
         "title": "Impressum",
         "summary": "Anbieterkennzeichnung nach § 5 DDG.",
-        "lastmod": "2026-10-08"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/legal-notice",
         "title": "Legal notice",
         "summary": "Provider identification under section 5 DDG (German Digital Services Act).",
-        "lastmod": "2026-11-25"
+        "lastmod": "2026-12-09"
       }
     },
     {
@@ -196,13 +213,13 @@
         "path": "/datenschutz",
         "title": "Datenschutz",
         "summary": "Was bei einem Besuch verarbeitet wird und was nicht.",
-        "lastmod": "2026-12-05"
+        "lastmod": "2026-12-09"
       },
       "en": {
         "path": "/en/privacy",
         "title": "Privacy",
         "summary": "What is processed when you visit, and what is not.",
-        "lastmod": "2026-12-05"
+        "lastmod": "2026-12-09"
       }
     }
   ]
