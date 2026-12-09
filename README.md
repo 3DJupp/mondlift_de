@@ -251,7 +251,9 @@ Object — für diese Seite wäre das überdimensioniert.
 
 ### Gastspielarchiv
 
-Unter `/gastspiele` und `/en/sightings` können Besucher ein Gastspiel mit Volksfest, Ort, Zeitraum und optionalem Quellenlink einreichen. Beide Sprachfassungen zeigen dieselben freigegebenen Meldungen. Die Prüfung erfolgt unter `/admin/gastspiele` mit dem Benutzernamen `admin`. Freigeben veröffentlicht sofort, Ablehnen löscht eine offene Meldung, und veröffentlichte Einträge lassen sich wieder entfernen.
+Unter `/gastspiele` und `/en/sightings` können Besucher ein Gastspiel mit Volksfest, Ort, Zeitraum und optionalem Quellenlink einreichen. Beide Sprachfassungen zeigen dieselben freigegebenen Meldungen. In der Verwaltung unter `/admin/gastspiele` lassen sich offene und veröffentlichte Einträge bearbeiten. Eine offene Meldung bleibt nach dem Speichern offen. „Freigeben“ veröffentlicht sie, „Ablehnen“ entfernt sie. Eigene Einträge erscheinen mit „Anlegen und veröffentlichen“ sofort im Archiv. Veröffentlichungen lassen sich später zurücknehmen.
+
+Jede neue Besuchermeldung erzeugt einen Versandauftrag an `CONTACT_TO_EMAIL` über `CONTACT_MAILER` und `CONTACT_FROM_EMAIL`. Die Nachricht enthält die Meldungsnummer und den Link zur geschützten Warteliste. Falls die Zustellung scheitert, bleibt der Auftrag für den nächsten Versuch gespeichert. Bei einem Abbruch nach erfolgter Zustellung und vor der Bestätigung im Archiv kann eine Mail erneut eintreffen.
 
 Die Worker-Secrets `SIGHTINGS_ADMIN_USER` und `SIGHTINGS_ADMIN_PASSWORD` enthalten die Zugangsdaten. Zum Anlegen oder Wechseln jeweils `npx wrangler secret put <NAME>` verwenden, lokal beide in `.dev.vars` setzen. Die Anmeldung prüft beide Werte und ein Turnstile-Token mit der Aktion `admin_login`. Eine Sitzung gilt eine Stunde und endet beim Abmelden. Eine Änderung der Zugangsdaten macht laufende Sitzungen ungültig. Die Administration ist nur über den direkten Pfad erreichbar. Das SQLite-basierte Durable Object wird über die Migration in `wrangler.jsonc` bereitgestellt.
 
