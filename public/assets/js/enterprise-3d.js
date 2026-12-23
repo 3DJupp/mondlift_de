@@ -12,11 +12,11 @@
   const canvas = document.getElementById("ride");
   if (!canvas) return;
 
-  // Drei.js wird nur für die Startseite nachgeladen. Falls CDN oder WebGL
-  // nicht verfügbar sind, übernimmt die bisherige Canvas-Animation.
+  // Drei.js wird nur für die Startseite nachgeladen. Falls das Modul oder
+  // WebGL nicht verfügbar ist, übernimmt die bisherige Canvas-Animation.
   let THREE;
   try {
-    THREE = await import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js");
+    THREE = await import("/assets/vendor/three-0.180.0/three.module.min.js");
   } catch (error) {
     console.warn("3D-Modell nicht verfügbar; nutze die Canvas-Fallback-Animation.", error);
     return fallback();
@@ -784,7 +784,9 @@
   // Augenblick der Fahrt stehen - praktisch zum Vergleichen mit Fotos.
   const frozenAt = Number.parseFloat(new URLSearchParams(location.search).get("t") ?? "");
   const frozen = Number.isFinite(frozenAt);
-  let rideTime = T_SPIN;      // die Seite beginnt mit dem Anfahren
+  // Die Seite beginnt kurz vor dem Aufrichten: Das Rad dreht schon, und
+  // über dem Platz bleibt nicht acht Sekunden lang nur leerer Himmel.
+  let rideTime = T_RAISE - 1;
   let spinAngle = 0.4;
   let frameId = 0;
   let stillDrawn = false;

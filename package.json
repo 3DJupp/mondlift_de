@@ -11,7 +11,8 @@
     "types": "wrangler types --strict-vars=false",
     "indexnow": "node scripts/indexnow.mjs",
     "pretypecheck": "wrangler types --strict-vars=false",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

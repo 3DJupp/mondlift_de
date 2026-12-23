@@ -56,6 +56,39 @@ function wantsJson(request: Request): boolean {
   return (request.headers.get("accept") ?? "").includes("application/json");
 }
 
+/**
+ * Das öffentliche Archiv bekommt dieselbe Behandlung wie die statischen
+ * Seiten: hreflang, Sprachschalter, strukturierte Daten, Einwilligung. Die
+ * Verwaltung bleibt davon ausgenommen, dort hat Analytics nichts verloren.
+ */
+async function publicArchive(response: Response, url: URL, env: Env): Promise<Response> {
+  let page = findPage(url.pathname);
+  // Folgeseiten verweisen auf die gleiche Folgeseite in der anderen Sprache.
+  // Die strukturierten Daten beschreiben nur die erste.
+  const before = url.searchParams.get("before");
+  const paged = before !== null && /^[1-9]\d{0,14}$/.test(before);
+  if (page && paged) {
+    page = {
+      ...page,
+      alternates: Object.fromEntries(
+        Object.entries(page.alternates).map(([lang, path]) => [lang, `${path}?before=${before}`]),
+      ),
+    };
+  }
+  const data = paged ? null : await structuredData(url.pathname);
+  const gaId = analyticsId(env);
+  const body = injectSiteConfig(response, {
+    lang: langOf(url.pathname),
+    page,
+    analyticsId: gaId,
+    jsonLd: data?.json,
+  });
+  return withSecurityHeaders(body, url, {
+    scriptHashes: data ? [data.hash] : [],
+    analytics: gaId !== null,
+  });
+}
+
 export default {
   async fetch(request, env, _ctx): Promise<Response> {
     const url = new URL(request.url);
@@ -79,7 +112,9 @@ export default {
     if ([sightingsDe, sightingsEn, sightingsAdmin].includes(url.pathname)) {
       const archive = env.SIGHTINGS.get(env.SIGHTINGS.idFromName("archive"));
       const response = await archive.fetch(request);
-      const secured = withSecurityHeaders(response, url);
+      const secured = url.pathname === sightingsAdmin || !isHtml(response)
+        ? withSecurityHeaders(response, url)
+        : await publicArchive(response, url, env);
       secured.headers.set("Cache-Control", "private, no-store");
       if (url.pathname === sightingsAdmin) secured.headers.set("X-Robots-Tag", "noindex");
       return secured;

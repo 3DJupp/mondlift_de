@@ -84,7 +84,7 @@ function sitemapXml(): string {
       "  <url>",
       `    <loc>${escapeXml(absoluteUrl(page.path))}</loc>`,
       ...alternateLinks(page.alternates),
-      `    <lastmod>${escapeXml(page.lastmod)}</lastmod>`,
+      ...(page.id === "sightings" ? [] : [`    <lastmod>${escapeXml(page.lastmod)}</lastmod>`]),
       `    <changefreq>${escapeXml(page.changefreq)}</changefreq>`,
       `    <priority>${escapeXml(page.priority)}</priority>`,
       "  </url>",
