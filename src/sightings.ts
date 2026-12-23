@@ -7,6 +7,9 @@ export const sightingsAdmin = "/admin/gastspiele";
 
 type Entry = { id: number; fair: string; town: string; period: string; source: string };
 
+// Kopf und Fuss wie auf den statischen Seiten. Sprachschalter, hreflang,
+// strukturierte Daten und das Einwilligungsbanner setzt der Worker ein,
+// siehe src/index.ts und src/site-config.ts.
 const archiveNav = {
   de: `<nav class="nav" aria-label="Seiten">
       <a class="nav__home" href="/">Mondlift</a>
@@ -17,7 +20,7 @@ const archiveNav = {
         <a href="/glossar">Glossar</a>
         <a href="/fragen">Fragen</a>
       </div>
-      <span class="lang"><a class="lang__option" href="/en/sightings" hreflang="en">EN</a></span>
+      <span class="lang" data-lang-toggle><a href="/en/sightings" hreflang="en" lang="en">EN</a></span>
     </nav>`,
   en: `<nav class="nav" aria-label="Pages">
       <a class="nav__home" href="/en">Mondlift</a>
@@ -28,19 +31,74 @@ const archiveNav = {
         <a href="/en/glossary">Glossary</a>
         <a href="/en/faq">FAQ</a>
       </div>
-      <span class="lang"><a class="lang__option" href="/gastspiele" hreflang="de">DE</a></span>
+      <span class="lang" data-lang-toggle><a href="/gastspiele" hreflang="de" lang="de">DE</a></span>
     </nav>`,
 };
 
+const archiveFoot = {
+  de: `<footer class="foot foot--page">
+      <ul class="foot__nav">
+        <li><a href="/sitemap">Übersicht</a></li>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+        <li><a data-lang-switch href="/en/sightings">English</a></li>
+      </ul>
+      <p class="disclaimer"><strong>Inoffizielle Fan-Seite.</strong> Diese Seite ist ein privates
+        Hobbyprojekt und hat keine Verbindung zum Betreiber oder Hersteller
+        des Fahrgeschäfts. Namen und Marken gehören den jeweiligen Inhabern.</p>
+    </footer>`,
+  en: `<footer class="foot foot--page">
+      <ul class="foot__nav">
+        <li><a href="/en/sitemap">Overview</a></li>
+        <li><a href="/en/legal-notice">Legal notice</a></li>
+        <li><a href="/en/privacy">Privacy</a></li>
+        <li><a href="/en/contact">Contact</a></li>
+        <li><a data-lang-switch href="/gastspiele">Deutsch</a></li>
+      </ul>
+      <p class="disclaimer"><strong>Unofficial fan site.</strong> This site is a private hobby
+        project with no connection to the operator or the manufacturer of the
+        ride. Names and trademarks belong to their respective owners.</p>
+    </footer>`,
+};
+
+function archiveHead(en: boolean, title: string, url: URL) {
+  const description = en
+    ? "Explore documented Mondlift appearances by fair, town and year, check the sources and report your own sighting."
+    : "Wo war der Mondlift zu Gast? Entdecke belegte Gastspiele mit Volksfest, Ort, Jahr und Quelle oder melde deine eigene Sichtung.";
+  const image = "https://mondlift.de/assets/og/mondlift.png";
+  return `<meta name="description" content="${description}">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="${esc(url.href)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mondlift">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
+    <meta property="og:url" content="${esc(url.href)}">
+    <meta property="og:locale" content="${en ? "en_GB" : "de_DE"}">
+    <meta property="og:locale:alternate" content="${en ? "de_DE" : "en_GB"}">
+    <meta property="og:image" content="${image}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${en ? "Drawing of an Enterprise ride with its wheel lit up at night." : "Gezeichnetes Fahrgeschäft vom Typ Enterprise mit beleuchtetem Rad bei Nacht."}">
+    <meta name="twitter:card" content="summary_large_image">`;
+}
+
 function page(title: string, body: string, en = false, status = 200, archiveUrl?: URL) {
   const lang = en ? "en" : "de";
+  const headTitle = !archiveUrl ? `${title} · Mondlift`
+    : en ? "Mondlift at funfairs – appearances and sightings"
+    : "Mondlift auf der Kirmes – Gastspiele und Sichtungen";
   return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${archiveUrl ? (en ? "Mondlift at funfairs – appearances and sightings" : "Mondlift auf der Kirmes – Gastspiele und Sichtungen") : title + " · Mondlift"}</title>
-    ${archiveUrl ? `<meta name="description" content="${en ? "Explore documented Mondlift appearances by fair, town and year, check the sources and report your own sighting." : "Wo war der Mondlift zu Gast? Entdecke belegte Gastspiele mit Volksfest, Ort, Jahr und Quelle oder melde deine eigene Sichtung."}">
-    <link rel="canonical" href="${esc(archiveUrl.href)}">` : ""}<link rel="stylesheet" href="/assets/css/style.css">
-    </head><body class="page">${archiveUrl ? archiveNav[lang] : ""}<main class="wrap">${archiveUrl ? "" : `<p><a href="${en ? "/en/mondlift" : "/mondlift"}">← Mondlift</a></p>`}
-    <h1>${title}</h1>${body}</main></body></html>`, {
+    <title>${headTitle}</title>
+    ${archiveUrl ? archiveHead(en, headTitle, archiveUrl) : ""}
+    <meta name="theme-color" content="#070a12">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    </head><body class="page"><a class="skip" href="#inhalt">${en ? "Skip to content" : "Zum Inhalt springen"}</a>
+    ${archiveUrl ? archiveNav[lang] : ""}<main class="wrap" id="inhalt">${archiveUrl ? "" : `<p><a href="${en ? "/en/mondlift" : "/mondlift"}">← Mondlift</a></p>`}
+    <h1>${title}</h1>${body}</main>${archiveUrl ? archiveFoot[lang] : ""}</body></html>`, {
     status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
   });
 }
@@ -56,35 +114,67 @@ function item(row: Entry, en: boolean) {
 
 type Details = Omit<Entry, "id">;
 
-function readDetails(fields: URLSearchParams): Details | null {
-  const value = (key: string) => fields.get(key)?.trim() ?? "";
-  const fair = value("fair"), town = value("town"), period = value("period"), source = value("source");
-  if (!fair || fair.length > 120 || !town || town.length > 120 || !period || period.length > 80 || source.length > 500) return null;
-  if (source && (!URL.canParse(source) || !["http:", "https:"].includes(new URL(source).protocol))) return null;
-  return { fair, town, period, source };
+type Field = keyof Details;
+const LIMITS: Record<Field, number> = { fair: 120, town: 120, period: 80, source: 500 };
+const FIELDS = Object.keys(LIMITS) as Field[];
+
+/** Die Eingaben, wie sie kamen, und welche Felder so nicht gehen. */
+function checkDetails(fields: URLSearchParams): { values: Details; invalid: Field[] } {
+  const value = (key: Field) => fields.get(key)?.trim() ?? "";
+  const values: Details = { fair: value("fair"), town: value("town"), period: value("period"), source: value("source") };
+  const invalid = FIELDS.filter(key => {
+    const text = values[key];
+    if (text.length > LIMITS[key]) return true;
+    if (key !== "source") return !text;
+    return text !== "" && (!URL.canParse(text) || !["http:", "https:"].includes(new URL(text).protocol));
+  });
+  return { values, invalid };
 }
 
-function detailFields(en: boolean, values?: Details) {
-  const fields = [
-    ["fair", en ? "Funfair" : "Volksfest", 120],
-    ["town", en ? "Town" : "Ort", 120],
-    ["period", en ? "When was it? An approximate year is fine." : "Wann war das? Das ungefähre Jahr reicht.", 80],
-    ["source", en ? "Link to a programme or photo (optional)" : "Link zum Programm oder Foto (optional)", 500],
-  ] as const;
-  return fields.map(([name, label, max]) => `<div class="field"><label for="${name}">${label}</label>
-      <input id="${name}" name="${name}" maxlength="${max}" value="${esc(values?.[name] ?? "")}" ${name === "source" ? 'type="url" placeholder="https://…"' : "required"}></div>`).join("");
+const FIELD_ERRORS: Record<"de" | "en", Record<Field, string>> = {
+  de: {
+    fair: "Bitte das Volksfest nennen, höchstens 120 Zeichen.",
+    town: "Bitte den Ort nennen, höchstens 120 Zeichen.",
+    period: "Bitte ein Jahr oder einen Zeitraum nennen, höchstens 80 Zeichen.",
+    source: "Bitte einen vollständigen Link angeben, der mit https:// oder http:// beginnt, oder das Feld leer lassen.",
+  },
+  en: {
+    fair: "Please name the funfair, 120 characters at most.",
+    town: "Please name the town, 120 characters at most.",
+    period: "Please give a year or period, 80 characters at most.",
+    source: "Please give a full link starting with https:// or http://, or leave the field empty.",
+  },
+};
+
+function detailFields(en: boolean, values?: Details, invalid: Field[] = []) {
+  const fields: [Field, string, string][] = [
+    ["fair", en ? "Funfair" : "Volksfest", en ? "e.g. Hamburger Dom" : "z. B. Hamburger Dom"],
+    ["town", en ? "Town" : "Ort", en ? "e.g. Hamburg" : "z. B. Hamburg"],
+    ["period", en ? "When was it? An approximate year is fine." : "Wann war das? Das ungefähre Jahr reicht.", en ? "e.g. summer 2024" : "z. B. Sommer 2024"],
+    ["source", en ? "Link to a programme or photo (optional)" : "Link zum Programm oder Foto (optional)", "https://…"],
+  ];
+  return fields.map(([name, label, example]) => {
+    const wrong = invalid.includes(name);
+    return `<div class="field"><label for="${name}">${label}</label>
+      <input id="${name}" name="${name}" maxlength="${LIMITS[name]}" value="${esc(values?.[name] ?? "")}" placeholder="${example}" ${name === "source" ? 'type="url"' : "required"}${wrong ? ` aria-invalid="true" aria-describedby="${name}-error"` : ""}>
+      ${wrong ? `<p class="field__error" id="${name}-error">${FIELD_ERRORS[en ? "en" : "de"][name]}</p>` : ""}</div>`;
+  }).join("");
 }
 
-function form(en: boolean, key: string, id: string) {
+/** Eine abgewiesene Einsendung: Das Formular kommt mit den Eingaben zurück. */
+interface Draft { values: Details; invalid: Field[]; message: string; status: number; id: string }
+
+function form(en: boolean, key: string, draft?: Draft) {
   const path = en ? sightingsEn : sightingsDe;
   return `<section class="sighting-form" id="melden" aria-labelledby="report-title"><h2 id="report-title">${en ? "Report a sighting" : "Gastspiel melden"}</h2>
+    ${draft ? `<p class="status__msg status__msg--warn" role="alert">${draft.message}</p>` : ""}
     <p>${en ? "After review, the details and source link can appear here. Please leave out personal details." :
     "Nach Prüfung können die Angaben und der Quellenlink hier erscheinen. Bitte lass persönliche Daten weg."}</p>
-    <form class="form" method="post" action="${path}">
-    <input type="hidden" name="submission" value="${id}">
-    ${detailFields(en)}
+    <form class="form" method="post" action="${path}#melden">
+    <input type="hidden" name="submission" value="${draft?.id ?? crypto.randomUUID()}">
+    ${detailFields(en, draft?.values, draft?.invalid)}
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <div class="cf-turnstile" data-sitekey="${esc(key)}" data-action="sighting"></div>
+    <div class="cf-turnstile" data-sitekey="${esc(key)}" data-action="sighting" data-language="${en ? "en" : "de"}"></div>
     <noscript>${en ? "JavaScript is required for spam protection." : "Für den Spamschutz wird JavaScript benötigt."}</noscript>
     <button class="btn">${en ? "Submit for review" : "Zur Prüfung einreichen"}</button></form>
     <p><a href="${en ? "/en/privacy" : "/datenschutz"}">${en ? "Privacy" : "Datenschutz"}</a></p></section>`;
@@ -178,13 +268,14 @@ export class Sightings {
         return loginPage(this.env.TURNSTILE_SITE_KEY);
     }
     if (req.method === "POST") {
+      let limited = false;
       if (req.headers.get("origin") !== url.origin) return new Response(null, { status: 403 });
       if (req.headers.get("content-type")?.split(";")[0] !== "application/x-www-form-urlencoded")
         return new Response(null, { status: 415 });
       if (!admin || !currentSession) {
         const key = (admin ? "admin-login:" : "sighting:") + (req.headers.get("cf-connecting-ip") ?? "local");
-        if (!(await this.env.CONTACT_RATE_LIMIT.limit({ key })).success)
-          return problem(en ? "Please try again in a minute." : "Bitte in einer Minute erneut versuchen.", 429, en);
+        limited = !(await this.env.CONTACT_RATE_LIMIT.limit({ key })).success;
+        if (limited && admin) return problem("Bitte in einer Minute erneut versuchen.", 429, false);
       }
       const reader = req.body?.getReader();
       if (!reader) return new Response(null, { status: 400 });
@@ -213,7 +304,7 @@ export class Sightings {
         }
         return this.moderate(fields, url);
       }
-      return this.submit(fields, req, url, en);
+      return this.submit(fields, req, url, en, limited);
     }
     if (req.method !== "GET" && req.method !== "HEAD")
       return new Response(null, { status: 405, headers: { allow: "GET, HEAD, POST" } });
@@ -235,6 +326,11 @@ export class Sightings {
         <button class="btn">${entry ? "Änderungen speichern" : "Anlegen und veröffentlichen"}</button></form>
         <p><a href="${sightingsAdmin}">Zur Verwaltung</a></p>`);
     }
+    return this.list(url, admin, en);
+  }
+
+  /** Die Liste: das öffentliche Archiv oder die Verwaltung. */
+  private list(url: URL, admin: boolean, en: boolean, draft?: Draft) {
     const published = !admin || url.searchParams.get("view") === "published";
     const before = Number(url.searchParams.get("before")) || Number.MAX_SAFE_INTEGER;
     const rows = this.sql.exec<Entry>("SELECT id,fair,town,period,source FROM sightings WHERE approved=? AND id<? ORDER BY id DESC LIMIT 51",
@@ -253,17 +349,17 @@ export class Sightings {
     if (admin) return page("Gastspiele verwalten", `<form method="post" action="${sightingsAdmin}">
       <button name="action" value="logout">Abmelden</button></form><nav><a href="${sightingsAdmin}">Offene Meldungen</a> ·
       <a href="?view=published">Veröffentlicht</a> · <a href="?new=1">Gastspiel anlegen</a></nav><h2>${published ? "Veröffentlicht" : "Offene Meldungen"}</h2>${list}`);
-    const thanks = url.searchParams.has("received") ? `<p role="status">${en ? "Thank you. Your sighting is awaiting review." : "Danke! Dein Gastspiel wartet auf Prüfung."}</p>` : "";
+    const thanks = url.searchParams.has("received") ? `<p class="status__msg status__msg--ok" id="danke" role="status">${en ? "Thank you. Your sighting is awaiting review." : "Danke! Dein Gastspiel wartet auf Prüfung."}</p>` : "";
     const enabled = this.env.TURNSTILE_SITE_KEY && this.env.TURNSTILE_SECRET_KEY && this.env.SIGHTINGS_ADMIN_USER && this.env.SIGHTINGS_ADMIN_PASSWORD;
-    const submit = enabled ? form(en, this.env.TURNSTILE_SITE_KEY, crypto.randomUUID()) :
+    const submit = enabled ? form(en, this.env.TURNSTILE_SITE_KEY, draft) :
       `<p id="melden">${en ? "Submissions are currently closed." : "Das Meldeformular ist zurzeit geschlossen."}</p>`;
     const canonical = new URL(url.pathname, "https://mondlift.de");
     if (Number.isSafeInteger(before) && before > 0 && before < Number.MAX_SAFE_INTEGER)
       canonical.searchParams.set("before", String(before));
     return page(en ? "Mondlift sightings" : "Gastspiele des Mondlifts",
-      `<p class="lead">${en ? "Where have you seen the Mondlift? Add the fair, town and year to the archive." : "Wo hast du den Mondlift gesehen? Ergänze das Archiv mit Volksfest, Ort und Jahr."}</p>
-      ${thanks}${enabled ? `<a class="btn contribute" href="#melden">${en ? "Report a sighting" : "Gastspiel melden"} →</a>` : ""}
-      <h2>${en ? "Published sightings" : "Veröffentlichte Gastspiele"}</h2>${list}${submit}`, en, 200, canonical);
+      `${thanks}<p class="lead">${en ? "Where have you seen the Mondlift? Add the fair, town and year to the archive." : "Wo hast du den Mondlift gesehen? Ergänze das Archiv mit Volksfest, Ort und Jahr."}</p>
+      ${enabled ? `<a class="btn contribute" href="#melden">${en ? "Report a sighting" : "Gastspiel melden"} →</a>` : ""}
+      <h2>${en ? "Published sightings" : "Veröffentlichte Gastspiele"}</h2>${list}${submit}`, en, draft?.status ?? 200, canonical);
   }
 
   async alarm() {
@@ -305,9 +401,9 @@ export class Sightings {
   private moderate(fields: URLSearchParams, url: URL) {
     const action = fields.get("action");
     if (action === "create" || action === "edit") {
-      const entry = readDetails(fields);
-      if (!entry) return new Response("Bitte Volksfest, Ort, Zeitraum und Quellenlink prüfen.", { status: 400 });
-      const { fair, town, period, source } = entry;
+      const { values, invalid } = checkDetails(fields);
+      if (invalid.length) return new Response("Bitte Volksfest, Ort, Zeitraum und Quellenlink prüfen.", { status: 400 });
+      const { fair, town, period, source } = values;
       const published = action === "create" || fields.get("approved") === "1";
       if (action === "create") {
         const token = fields.get("submission") ?? "";
@@ -332,16 +428,22 @@ export class Sightings {
     return Response.redirect(new URL(sightingsAdmin + (decision === "withdraw" ? "?view=published" : ""), url).href, 303);
   }
 
-  private async submit(fields: URLSearchParams, req: Request, url: URL, en: boolean) {
+  private async submit(fields: URLSearchParams, req: Request, url: URL, en: boolean, limited: boolean) {
     const secret = this.env.TURNSTILE_SECRET_KEY;
     if (!secret || !this.env.TURNSTILE_SITE_KEY || !this.env.SIGHTINGS_ADMIN_USER || !this.env.SIGHTINGS_ADMIN_PASSWORD)
       return problem(en ? "Submissions are closed." : "Das Formular ist geschlossen.", 503, en);
-    const details = readDetails(fields);
-    const id = fields.get("submission") ?? "";
-    if (!details || !/^[0-9a-f-]{36}$/.test(id))
-      return problem(en ? "Check the fair, town, period and source link." : "Bitte Volksfest, Ort, Zeitraum und Quellenlink prüfen.", 400, en);
+    const { values: details, invalid } = checkDetails(fields);
+    const sent = fields.get("submission") ?? "";
+    const id = /^[0-9a-f-]{36}$/.test(sent) ? sent : crypto.randomUUID();
+    const retry = (message: string, status: number) =>
+      this.list(new URL(url.pathname, url), false, en, { values: details, invalid, message, status, id });
+    if (limited)
+      return retry(en ? "That was a bit fast. Please try again in a minute, your entries are still here." :
+        "Das ging etwas schnell. Bitte in einer Minute erneut versuchen, deine Angaben sind noch da.", 429);
+    if (invalid.length)
+      return retry(en ? "Not sent yet. Please check the marked fields." : "Noch nicht gesendet. Bitte die markierten Felder prüfen.", 400);
     if (!await verifyTurnstile(fields.get("cf-turnstile-response") ?? "", secret, url.hostname, req.headers.get("cf-connecting-ip"), "sighting"))
-      return problem(en ? "Please repeat the spam check." : "Bitte den Spamschutz erneut bestätigen.", 400, en);
+      return retry(en ? "Not sent yet. Please repeat the spam check." : "Noch nicht gesendet. Bitte den Spamschutz erneut bestätigen.", 400);
     // Den Wecker vor dem Schreiben stellen. Die Meldung und der Versandauftrag
     // werden danach synchron in derselben SQLite-Transaktion gespeichert.
     if (await this.storage.getAlarm() === null) await this.storage.setAlarm(Date.now() + 1000);
@@ -351,6 +453,6 @@ export class Sightings {
         id, details.fair, details.town, details.period, details.source).toArray()[0];
       if (row) this.sql.exec("INSERT INTO notification_queue(id) VALUES (?)", row.id);
     });
-    return Response.redirect(new URL(url.pathname + "?received=1", url).href, 303);
+    return Response.redirect(new URL(url.pathname + "?received=1#danke", url).href, 303);
   }
 }

@@ -36,10 +36,9 @@
     ? {
         title: "May I count how the site is used?",
         body:
-          "With your consent this site loads Google Analytics. Cookies are set and " +
-          "usage data is sent to Google, including to the USA. Without consent none " +
-          "of this happens, and the site works just the same. You can change your " +
-          "choice at any time in the ",
+          "Only with your consent does Google Analytics set cookies and send usage " +
+          "data to Google, including to the USA. You can change your choice at any " +
+          "time in the ",
         link: "privacy notice",
         href: "/en/privacy#analytics",
         after: ".",
@@ -52,10 +51,9 @@
     : {
         title: "Darf ich zählen, wie die Seite genutzt wird?",
         body:
-          "Mit Ihrer Einwilligung lädt diese Seite Google Analytics. Dabei werden " +
-          "Cookies gesetzt und Nutzungsdaten an Google übermittelt, auch in die USA. " +
-          "Ohne Einwilligung passiert nichts davon, und die Seite funktioniert genauso. " +
-          "Sie können Ihre Wahl jederzeit in der ",
+          "Nur mit Ihrer Einwilligung setzt Google Analytics Cookies und übermittelt " +
+          "Nutzungsdaten an Google, auch in die USA. Sie können Ihre Wahl jederzeit " +
+          "in der ",
         link: "Datenschutzerklärung",
         href: "/datenschutz#analytics",
         after: " ändern.",
@@ -200,6 +198,17 @@
   }
 
   /**
+   * Hält unten so viel Platz frei, wie das Banner einnimmt. Sonst läge es
+   * auf der Startseite über den Knöpfen und am Seitenende über dem Fuß.
+   */
+  function reserveSpace() {
+    document.documentElement.style.setProperty(
+      "--consent-space",
+      banner.offsetHeight + 16 + "px",
+    );
+  }
+
+  /**
    * Beim ersten Besuch ohne Fokuswechsel, damit Tastatur und Screenreader
    * nicht mitten aus der Seite gerissen werden. Öffnet jemand das Banner
    * selbst, springt der Fokus hinein.
@@ -207,6 +216,8 @@
   function showBanner(focus) {
     if (!banner) banner = buildBanner();
     banner.hidden = false;
+    reserveSpace();
+    window.addEventListener("resize", reserveSpace);
     if (focus) {
       var first = banner.querySelector("button");
       if (first) first.focus({ preventScroll: true });
@@ -215,6 +226,8 @@
 
   function hideBanner() {
     if (banner) banner.hidden = true;
+    window.removeEventListener("resize", reserveSpace);
+    document.documentElement.style.removeProperty("--consent-space");
   }
 
   function decide(analytics) {

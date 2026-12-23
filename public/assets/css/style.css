@@ -668,6 +668,19 @@ address {
   padding-bottom: 1px;
 }
 
+/* Grössere Tippfläche als der sichtbare Text. */
+.nav a,
+.lang a {
+  position: relative;
+}
+
+.nav a::after,
+.lang a::after {
+  content: "";
+  position: absolute;
+  inset: -0.7rem -0.15rem;
+}
+
 .nav a:hover {
   border-bottom-color: currentColor;
 }
@@ -724,7 +737,9 @@ a.contribute, a.contribute:hover { color: #10131c; text-decoration: none; }
   background: var(--bg-panel);
   scroll-margin-top: 1rem;
 }
-.sighting-form h2 { margin-top: 0; }
+.sighting-form h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.field [aria-invalid="true"] { border-color: var(--amber); }
+.page .field__error { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--amber-hot); }
 @media (max-width: 34rem) {
   .hero__actions { flex-direction: column; gap: .35rem; }
   .hero__actions p { flex-basis: auto; }
@@ -1054,13 +1069,43 @@ a.contribute, a.contribute:hover { color: #10131c; text-decoration: none; }
   display: none;
 }
 
-.consent__title {
+/* Platz, den das offene Banner unten braucht, siehe consent.js. */
+.hero {
+  padding-bottom: calc(clamp(1.1rem, 3vw, 2.5rem) + var(--consent-space, 0px));
+}
+
+body::after {
+  content: "";
+  display: block;
+  height: var(--consent-space, 0px);
+}
+
+@media (max-width: 34rem) {
+  .consent {
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.8rem 0.95rem 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .consent__buttons {
+    margin-top: 0.7rem;
+  }
+}
+
+/* Zwei Klassen, damit die Regel gegen `.page h2` gewinnt: das brächte sonst
+   Trennlinie und Abstand der Zwischenüberschriften mit ins Banner. */
+.consent .consent__title {
   margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
   font-size: 1rem;
   color: var(--ink);
 }
 
-.consent__text {
+.consent .consent__text {
   margin: 0;
 }
 
@@ -1121,11 +1166,17 @@ a.contribute, a.contribute:hover { color: #10131c; text-decoration: none; }
     order: 3;
     flex-basis: 100%;
     justify-content: space-between;
-    gap: 0.4rem 0.8rem;
+    gap: 1.2rem 0.4rem;
   }
 
-  .nav__links a {
-    letter-spacing: 0.08em;
+  .nav {
+    row-gap: 1.1rem;
+  }
+
+  /* So eng, dass alle fünf Rubriken ab 360 px in eine Zeile passen. */
+  .nav .nav__links a {
+    font-size: 0.74rem;
+    letter-spacing: 0;
   }
 
   /* Auf der Startseite gibt es keinen Namen und keinen Schalter in der

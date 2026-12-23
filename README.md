@@ -5,7 +5,7 @@ ein kleines Nachschlagewerk zu diesem Gerät und zu seiner Bauform. Die Seite
 ist **inoffiziell** und hat keine Verbindung zum Betreiber oder Hersteller
 des Fahrgeschäfts.
 
-Technisch: ein Cloudflare Worker mit Static Assets. Die Startseiten-Szene nutzt Three.js als ES-Modul von jsDelivr; wenn das Modul oder WebGL nicht verfügbar ist, startet die bisherige Canvas-Animation als Fallback. HTML, CSS und JavaScript liegen fertig in `public/`, TypeScript gibt es nur im Worker.
+Technisch: ein Cloudflare Worker mit Static Assets. Die Startseiten-Szene nutzt Three.js als ES-Modul aus `public/assets/vendor/` (selbst ausgeliefert, kein CDN); wenn das Modul oder WebGL nicht verfügbar ist, startet die bisherige Canvas-Animation als Fallback. HTML, CSS und JavaScript liegen fertig in `public/`, TypeScript gibt es nur im Worker.
 
 ## Aufbau
 
@@ -30,6 +30,7 @@ public/                     ausgelieferte Dateien (keine Build-Ausgabe)
   assets/img/back-wall.webp Wandbild der Rückwand als Textur (Herkunft siehe unten)
   assets/js/contact.js      Formular, schrittweise Verbesserung
   assets/js/consent.js      Einwilligungsbanner für Google Analytics (nur mit Mess-ID)
+  assets/vendor/            Three.js 0.180.0 samt Lizenz, Version steht im Pfad
   assets/og/mondlift.png    Standbild für die Link-Vorschau (erzeugt)
   video/mondlift.mp4        die Startanimation als Video für die Link-Vorschau (erzeugt)
 src/
@@ -58,6 +59,8 @@ src/
   env.d.ts                  Typen der Secrets
 .github/workflows/
   indexnow.yml              meldet nach jedem Push auf main
+test/
+  site.test.mjs             End-to-End-Tests gegen den gebündelten Worker
 scripts/
   indexnow.mjs              meldet Änderungen an die Suchmaschinen
   og-image.mjs              rendert das Standbild (läuft selten)
@@ -256,6 +259,12 @@ Unter `/gastspiele` und `/en/sightings` können Besucher ein Gastspiel mit Volks
 Jede neue Besuchermeldung erzeugt einen Versandauftrag an `CONTACT_TO_EMAIL` über `CONTACT_MAILER` und `CONTACT_FROM_EMAIL`. Die Nachricht enthält die Meldungsnummer und den Link zur geschützten Warteliste. Falls die Zustellung scheitert, bleibt der Auftrag für den nächsten Versuch gespeichert. Bei einem Abbruch nach erfolgter Zustellung und vor der Bestätigung im Archiv kann eine Mail erneut eintreffen.
 
 Die Worker-Secrets `SIGHTINGS_ADMIN_USER` und `SIGHTINGS_ADMIN_PASSWORD` enthalten die Zugangsdaten. Zum Anlegen oder Wechseln jeweils `npx wrangler secret put <NAME>` verwenden, lokal beide in `.dev.vars` setzen. Die Anmeldung prüft beide Werte und ein Turnstile-Token mit der Aktion `admin_login`. Eine Sitzung gilt eine Stunde und endet beim Abmelden. Eine Änderung der Zugangsdaten macht laufende Sitzungen ungültig. Die Administration ist nur über den direkten Pfad erreichbar. Das SQLite-basierte Durable Object wird über die Migration in `wrangler.jsonc` bereitgestellt.
+
+Das öffentliche Archiv läuft in `src/index.ts` durch denselben HTMLRewriter wie die statischen Seiten und bekommt so hreflang, Sprachschalter, strukturierte Daten und das Einwilligungsbanner. Die Verwaltung bleibt ausgenommen, dort lädt kein Analytics. Wird eine Meldung abgewiesen, kommt das Formular mit den Eingaben und einem Hinweis am betroffenen Feld zurück.
+
+### Tests
+
+`npm test` bündelt den Worker, startet ihn in workerd und prüft alle Seiten aus `site.config.json` (Titel, Beschreibung, Canonical, hreflang, interne Links, CSP) sowie den Weg einer Gastspielmeldung vom Absenden über die Freigabe bis zur Rücknahme. Turnstile ist dabei simuliert, Mails werden nicht verschickt.
 
 ## Die Inhaltsseiten
 

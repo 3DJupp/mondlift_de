@@ -23,6 +23,15 @@
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
 
+# Fremdbibliotheken tragen ihre Version im Pfad und aendern sich nie. Bilder
+# duerfen eine Woche alt sein; CSS und JS bleiben beim Standard und werden
+# per ETag geprueft, damit HTML und Stylesheet nicht auseinanderlaufen.
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  Cache-Control: public, max-age=604800
+
 /favicon.svg
   Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'
   X-Content-Type-Options: nosniff

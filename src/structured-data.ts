@@ -309,6 +309,18 @@ function graphFor(page: Page): unknown[] {
     // Seiten - CollectionPage sagt das, WebPage waere ungenauer.
     case "sitemap":
       return [...common, { ...(webPage(page) as object), "@type": "CollectionPage" }];
+    // Das Archiv aendert sich mit jeder Freigabe. Ein festes Datum aus der
+    // Config waere falsch, deshalb faellt dateModified hier weg.
+    case "sightings":
+      return [
+        ...common,
+        {
+          ...(webPage(page, { about: { "@id": RIDE_ID } }) as object),
+          "@type": "CollectionPage",
+          dateModified: undefined,
+        },
+        rideNode(lang),
+      ];
     case "contact":
       return [...common, { ...(webPage(page) as object), "@type": "ContactPage" }];
     default:

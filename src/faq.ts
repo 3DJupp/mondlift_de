@@ -94,7 +94,8 @@ export const FAQ: Record<Lang, FaqEntry[]> = {
     {
       question: "Wo steht der Mondlift gerade?",
       answer:
-        "Diese Seite führt bewusst keinen Terminkalender. Wo ein Reisegeschäft in der nächsten Saison steht, entscheidet sich über die Beschickung, also die Bewerbung beim Veranstalter und dessen Zuteilung — verlässlich ist das immer erst kurz vorher. Belegt ist die Vergangenheit: auf dem Münchener Oktoberfest war der Mondlift von 1990 an regelmäßig, nach einer Pause wieder ab 2005, und er war mehrfach auf dem Hamburger Dom zu sehen. Ob er nach dem Besitzerwechsel auf die Wiesn zurückkehrt, berichten die Quellen widersprüchlich. Auskunft gibt der Veranstalter des jeweiligen Volksfestes.",
+        "Diese Seite führt bewusst keinen Terminkalender. Wo ein Reisegeschäft in der nächsten Saison steht, entscheidet sich über die Beschickung, also die Bewerbung beim Veranstalter und dessen Zuteilung — verlässlich ist das immer erst kurz vorher. Belegt ist die Vergangenheit: auf dem Münchener Oktoberfest war der Mondlift von 1990 an regelmäßig, nach einer Pause wieder ab 2005, und er war mehrfach auf dem Hamburger Dom zu sehen. Ob er nach dem Besitzerwechsel auf die Wiesn zurückkehrt, berichten die Quellen widersprüchlich. Auskunft gibt der Veranstalter des jeweiligen Volksfestes. Vergangene Gastspiele sammelt das Gastspielarchiv dieser Seite.",
+      link: { text: "Zum Gastspielarchiv", href: "/gastspiele" },
     },
     {
       question: "Ist diese Seite offiziell?",
@@ -171,7 +172,8 @@ export const FAQ: Record<Lang, FaqEntry[]> = {
     {
       question: "Where is the Mondlift right now?",
       answer:
-        "This site deliberately keeps no calendar. Where a travelling ride stands next season is decided through pitch allocation, that is the application to the organiser and the organiser's decision, and that is only reliable shortly before. What is documented is the past: the Mondlift was at the Munich Oktoberfest regularly from 1990, again from 2005 after a break, and it appeared several times at the Hamburger Dom. Whether it returns to the Wiesn after the change of ownership is reported inconsistently. The organiser of each funfair can tell you.",
+        "This site deliberately keeps no calendar. Where a travelling ride stands next season is decided through pitch allocation, that is the application to the organiser and the organiser's decision, and that is only reliable shortly before. What is documented is the past: the Mondlift was at the Munich Oktoberfest regularly from 1990, again from 2005 after a break, and it appeared several times at the Hamburger Dom. Whether it returns to the Wiesn after the change of ownership is reported inconsistently. The organiser of each funfair can tell you. Past appearances are collected in the sightings archive of this site.",
+      link: { text: "To the sightings archive", href: "/en/sightings" },
     },
     {
       question: "Is this site official?",

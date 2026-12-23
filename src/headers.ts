@@ -3,8 +3,9 @@
  *
  * Die CSP ist absichtlich eng: alles von der eigenen Origin, keine Inline-
  * Skripte, keine Inline-Styles. Ausnahmen sind Cloudflare Turnstile auf der
- * Kontaktseite (ein Skript und ein iframe), three.js von jsDelivr fuer die
- * 3D-Szene und - nur wenn eine Mess-ID gesetzt ist - Google Analytics.
+ * Kontakt- und der Gastspielseite (ein Skript und ein iframe) und - nur wenn
+ * eine Mess-ID gesetzt ist - Google Analytics. three.js liegt selbst unter
+ * /assets/vendor/, dafuer braucht es keine fremde Quelle.
  *
  * Dazu kommen die Hashes, die `scriptHashes` mitbringt: die Inhaltsseiten
  * tragen einen JSON-LD-Block, und der ist technisch ein Inline-Skript.
@@ -45,7 +46,6 @@ function csp({ scriptHashes = [], analytics = false }: HeaderOptions): string {
   const script = [
     "'self'",
     TURNSTILE_ORIGIN,
-    "https://cdn.jsdelivr.net",
     ...(analytics ? ANALYTICS_SCRIPT : []),
     ...scriptHashes,
   ].join(" ");

@@ -77,13 +77,13 @@
         "path": "/mondlift",
         "title": "Der Mondlift",
         "summary": "Steckbrief, Besitzergeschichte und Besonderheiten des Geräts: Huss Enterprise, 20 Gondeln, rund 22 Meter hoch.",
-        "lastmod": "2026-12-09"
+        "lastmod": "2026-12-23"
       },
       "en": {
         "path": "/en/mondlift",
         "title": "The Mondlift",
         "summary": "Fact sheet, ownership history and particulars of the ride: Huss Enterprise, 20 gondolas, about 22 metres high.",
-        "lastmod": "2026-12-09"
+        "lastmod": "2026-12-23"
       }
     },
     {
@@ -145,13 +145,13 @@
         "path": "/fragen",
         "title": "Fragen und Quellen",
         "summary": "Häufige Fragen zum Mondlift und zum Typ Enterprise, dazu die Quellenlage und die strittigen Angaben.",
-        "lastmod": "2026-12-09"
+        "lastmod": "2026-12-23"
       },
       "en": {
         "path": "/en/faq",
         "title": "Questions and sources",
         "summary": "Frequently asked questions about the Mondlift and the Enterprise type, plus the state of the sources and the disputed figures.",
-        "lastmod": "2026-12-09"
+        "lastmod": "2026-12-23"
       }
     },
     {
@@ -213,13 +213,13 @@
         "path": "/datenschutz",
         "title": "Datenschutz",
         "summary": "Was bei einem Besuch verarbeitet wird und was nicht.",
-        "lastmod": "2026-12-09"
+        "lastmod": "2026-12-23"
       },
       "en": {
         "path": "/en/privacy",
         "title": "Privacy",
         "summary": "What is processed when you visit, and what is not.",
-        "lastmod": "2026-12-09"
+        "lastmod": "2026-12-23"
       }
     }
   ]
